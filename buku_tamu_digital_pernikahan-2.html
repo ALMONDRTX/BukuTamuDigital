@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buku Tamu Digital — Undangan & Kehadiran Pernikahan</title>
+
+  <!-- Google Fonts: Great Vibes, Cormorant Garamond, Lato -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Lato"', 'sans-serif'],
+          },
+          colors: {
+            burgundy: {
+              DEFAULT: '#6b1f3a',
+              deep: '#3f0f1c',
+              light: '#8c2d4f',
+              soft: '#f5e6eb',
+            },
+            olive: {
+              DEFAULT: '#5d6730',
+              sage: '#8a9455',
+              light: '#e8ecd9',
+              dark: '#3e451e',
+            },
+            cream: {
+              DEFAULT: '#f6eedc',
+              soft: '#fffaf0',
+              warm: '#ebdfc4',
+              border: '#d9c9a6',
+            },
+            plum: {
+              DEFAULT: '#3a1f26',
+              muted: '#6e4e56',
+            }
+          },
+          boxShadow: {
+            'botanical': '0 12px 35px -8px rgba(63, 15, 28, 0.14), 0 4px 12px -4px rgba(93, 103, 48, 0.08)',
+            'botanical-dark': '0 14px 40px -8px rgba(0, 0, 0, 0.55)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom botanical patterns & subtle background textures */
+    :root {
+      --bg-page: #f6eedc;
+      --bg-card: #fffaf0;
+      --bg-subtle: #ebdfc4;
+      --text-main: #3a1f26;
+      --text-muted: #6e4e56;
+      --border-gold: #d9c9a6;
+    }
+
+    html.dark {
+      --bg-page: #1d1115;
+      --bg-card: #28171d;
+      --bg-subtle: #331e26;
+      --text-main: #f6eedc;
+      --text-muted: #cbb5bc;
+      --border-gold: #543741;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Lato', sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Prevent iPad/Tablet page scroll or pinch-zoom while drawing with stylus */
+    #signature-canvas {
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      cursor: crosshair;
+    }
+
+    /* Subtle vintage damask/botanical background pattern */
+    .bg-botanical-pattern {
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(107, 31, 58, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(93, 103, 48, 0.06) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%238a9455' fill-opacity='0.06'%3E%3Cpath d='M30 12c2.5 5 6.5 8 12 8-5.5 0-9.5 3-12 8-2.5-5-6.5-8-12-8 5.5 0 9.5-3 12-8z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    html.dark .bg-botanical-pattern {
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(140, 45, 79, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(138, 148, 85, 0.1) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d9c9a6' fill-opacity='0.04'%3E%3Cpath d='M30 12c2.5 5 6.5 8 12 8-5.5 0-9.5 3-12 8-2.5-5-6.5-8-12-8 5.5 0 9.5-3 12-8z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Hero Burgundy-Olive-Cream Floral Backdrop */
+    .hero-floral-backdrop {
+      background:
+        linear-gradient(155deg, rgba(63, 15, 28, 0.86) 0%, rgba(107, 31, 58, 0.78) 48%, rgba(74, 83, 38, 0.84) 100%),
+        radial-gradient(circle at 20% 25%, #8c2d4f 0%, #3f0f1c 55%, #2a1219 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Smooth view transition */
+    .view-section {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(217, 201, 166, 0.25);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8a9455;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6b1f3a;
+    }
+
+    /* Print Styling for Daftar Tamu */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #1f1216 !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-container {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        background: #ffffff !important;
+      }
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+      }
+      th, td {
+        border: 1px solid #8c7a6b !important;
+        padding: 6px 8px !important;
+        color: #1f1216 !important;
+        background: transparent !important;
+      }
+      th {
+        background-color: #f6eedc !important;
+        font-weight: bold !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-botanical-pattern selection:bg-burgundy selection:text-cream-soft">
+
+  <!-- Reusable SVG Botanical Corner Ornament Symbol -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <symbol id="floral-corner" viewBox="0 0 140 140">
+        <!-- Olive botanical leaves & stems -->
+        <path d="M12,128 C16,86 38,48 84,22 C98,14 114,10 130,10" fill="none" stroke="#5d6730" stroke-width="2" stroke-linecap="round"/>
+        <path d="M24,114 C44,106 60,92 66,74 C48,78 32,92 24,114 Z" fill="#8a9455" opacity="0.85"/>
+        <path d="M46,78 C68,72 86,58 94,40 C74,44 56,58 46,78 Z" fill="#5d6730" opacity="0.85"/>
+        <path d="M74,48 C96,46 114,36 124,20 C104,22 86,32 74,48 Z" fill="#8a9455" opacity="0.8"/>
+        <path d="M22,82 C16,62 22,42 36,28 C42,46 36,66 22,82 Z" fill="#8a9455" opacity="0.75"/>
+        <path d="M52,46 C48,28 56,14 70,6 C72,22 64,36 52,46 Z" fill="#5d6730" opacity="0.75"/>
+        <!-- Burgundy Rose Bloom -->
+        <g transform="translate(36, 36)">
+          <circle cx="0" cy="0" r="20" fill="#6b1f3a"/>
+          <path d="M-16,-4 C-16,-16 4,-20 12,-10 C20,0 14,16 0,16 C-12,16 -18,6 -16,-4 Z" fill="#8c2d4f"/>
+          <path d="M-10,-2 C-10,-10 2,-12 8,-6 C13,0 8,10 0,10 C-8,10 -12,4 -10,-2 Z" fill="#6b1f3a"/>
+          <path d="M-5,-1 C-5,-6 1,-7 4,-3 C7,0 4,5 0,5 C-4,5 -6,2 -5,-1 Z" fill="#3f0f1c"/>
+        </g>
+        <!-- Small Cream/Gold Blossom Accent -->
+        <g transform="translate(74, 24)">
+          <circle cx="0" cy="0" r="8" fill="#ebdfc4" stroke="#d9c9a6" stroke-width="1"/>
+          <circle cx="0" cy="0" r="3" fill="#6b1f3a"/>
+        </g>
+        <g transform="translate(22, 74)">
+          <circle cx="0" cy="0" r="7" fill="#ebdfc4" stroke="#d9c9a6" stroke-width="1"/>
+          <circle cx="0" cy="0" r="2.5" fill="#5d6730"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="no-print sticky top-0 z-40 backdrop-blur-md bg-cream-soft/90 dark:bg-[#231318]/90 border-b border-cream-border dark:border-[#4b3039] transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand / Title -->
+      <button onclick="switchView('hero')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-full bg-burgundy text-cream-soft flex items-center justify-center shadow-sm group-hover:bg-burgundy-deep transition-colors">
+          <!-- Botanical Leaf/Heart Emblem -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21C12 21 4 14.36 4 8.5C4 5.42 6.42 3 9.5 3C11.24 3 12.91 3.81 14 5.08C15.09 3.81 16.76 3 18.5 3C21.58 3 24 5.42 24 8.5C24 14.36 16 21 16 21" transform="translate(-2, 0) scale(0.92)"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-script text-2xl sm:text-3xl text-burgundy dark:text-cream leading-none block">Buku Tamu</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-olive dark:text-olive-sage font-semibold hidden sm:block">Digital Wedding Guestbook</span>
+        </div>
+      </button>
+
+      <!-- Navigation Links -->
+      <nav class="flex items-center gap-1 sm:gap-2" aria-label="Navigasi Utama">
+        <button id="nav-hero" onclick="switchView('hero')" class="nav-btn px-3 py-2 rounded-full text-xs sm:text-sm font-medium transition-all">
+          Beranda
+        </button>
+        <button id="nav-form" onclick="switchView('form')" class="nav-btn px-3 py-2 rounded-full text-xs sm:text-sm font-medium transition-all">
+          Isi Buku Tamu
+        </button>
+        <button id="nav-list" onclick="switchView('list')" class="nav-btn px-3 py-2 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5">
+          <span>Daftar Tamu</span>
+          <span id="nav-guest-badge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-olive text-cream-soft font-bold">0</span>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Ubah Tema Terang atau Gelap" title="Ubah Tema (Terang / Gelap)" class="ml-1 p-2.5 rounded-full border border-cream-border dark:border-[#543741] bg-cream dark:bg-[#331e26] text-burgundy dark:text-cream hover:bg-cream-warm dark:hover:bg-[#422731] transition-colors">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-[calc(100%-2.5rem)]"></div>
+
+  <!-- Main Content Area -->
+  <main class="flex-grow flex flex-col">
+
+    <!-- =========================================================
+         VIEW 1: HERO / WELCOME SECTION (#view-hero)
+         ========================================================= -->
+    <section id="view-hero" class="view-section flex-grow flex items-center justify-center px-4 py-10 sm:py-16">
+      <div class="max-w-4xl w-full rounded-3xl hero-floral-backdrop text-cream-soft shadow-botanical border border-cream-border/40 p-6 sm:p-12 md:p-16 text-center relative">
+
+        <!-- Decorative Botanical SVG Corners inside Hero -->
+        <svg class="w-28 h-28 sm:w-40 sm:h-40 absolute top-0 left-0 pointer-events-none opacity-90" aria-hidden="true">
+          <use href="#floral-corner" />
+        </svg>
+        <svg class="w-28 h-28 sm:w-40 sm:h-40 absolute top-0 right-0 pointer-events-none opacity-90 scale-x-[-1]" aria-hidden="true">
+          <use href="#floral-corner" />
+        </svg>
+        <svg class="w-28 h-28 sm:w-40 sm:h-40 absolute bottom-0 left-0 pointer-events-none opacity-90 scale-y-[-1]" aria-hidden="true">
+          <use href="#floral-corner" />
+        </svg>
+        <svg class="w-28 h-28 sm:w-40 sm:h-40 absolute bottom-0 right-0 pointer-events-none opacity-90 scale-[-1]" aria-hidden="true">
+          <use href="#floral-corner" />
+        </svg>
+
+        <!-- Inner Framed Content -->
+        <div class="relative z-10 max-w-2xl mx-auto py-4 sm:py-6">
+          <p class="font-serif italic text-xl sm:text-2xl text-cream-warm mb-4 sm:mb-5">Selamat Datang di</p>
+          <h1 class="font-script text-5xl sm:text-7xl md:text-8xl text-cream-soft drop-shadow-md leading-tight mb-6">
+            Buku Tamu Digital
+          </h1>
+
+          <!-- Stacked Couple Names with Centered Ampersand -->
+          <div class="flex flex-col items-center justify-center my-5 sm:my-6 space-y-1.5 sm:space-y-2">
+            <span class="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold tracking-wide text-cream leading-snug">
+              Muhammad Raimee Baharrizqy W.
+            </span>
+            <div class="flex items-center justify-center gap-3 w-full max-w-xs py-0.5">
+              <span class="h-px flex-1 bg-gradient-to-r from-transparent to-cream-border/70"></span>
+              <span class="font-script text-3xl sm:text-4xl text-olive-sage drop-shadow-sm leading-none px-1">&amp;</span>
+              <span class="h-px flex-1 bg-gradient-to-l from-transparent to-cream-border/70"></span>
+            </div>
+            <span class="font-serif text-2xl sm:text-3xl md:text-4xl font-semibold tracking-wide text-cream leading-snug">
+              Nayla Fadantya F.
+            </span>
+          </div>
+
+          <!-- Wedding Date Pill -->
+          <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-burgundy-deep/60 border border-cream-border/50 text-cream-soft shadow-inner mt-2 mb-6">
+            <svg class="w-4 h-4 text-olive-sage shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span class="font-serif text-base sm:text-xl font-semibold tracking-wider">Selasa, 8 Desember 2026</span>
+          </div>
+
+          <p class="font-sans text-sm sm:text-base text-cream/90 leading-relaxed max-w-xl mx-auto mb-8">
+            Kehadiran dan doa restu Bapak/Ibu/Saudara/i merupakan kehormatan dan kebahagiaan bagi kami. Silakan menuliskan nama serta membubuhkan tanda tangan pada buku tamu digital di bawah ini.
+          </p>
+
+          <!-- Primary & Secondary CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+            <button onclick="switchView('form')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-cream-soft text-burgundy-deep font-bold text-base sm:text-lg tracking-wide shadow-lg hover:bg-cream hover:scale-[1.02] active:scale-[0.99] transition-all flex items-center justify-center gap-2.5">
+              <svg class="w-5 h-5 text-burgundy" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+              <span>Isi Buku Tamu</span>
+            </button>
+
+            <button onclick="switchView('list')" class="w-full sm:w-auto px-7 py-4 rounded-full bg-olive/90 hover:bg-olive text-cream-soft border border-cream-border/40 font-semibold text-base sm:text-lg tracking-wide shadow-md hover:scale-[1.02] active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Lihat Daftar Tamu</span>
+            </button>
+          </div>
+
+          <!-- Quick Live Counter Pill -->
+          <div class="mt-8 pt-6 border-t border-cream-border/25 flex items-center justify-center gap-3 text-sm sm:text-base text-cream/90">
+            <span class="w-2.5 h-2.5 rounded-full bg-olive-sage animate-pulse"></span>
+            <span><strong id="hero-total-guests" class="text-cream-soft font-bold">0</strong> Tamu Telah Hadir &amp; Menandatangani</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: HALAMAN PENGISIAN / GUEST FORM + STYLUS SIGNATURE (#view-form)
+         ========================================================= -->
+    <section id="view-form" class="view-section hidden max-w-3xl w-full mx-auto px-4 py-6 sm:py-10">
+      <!-- Unified Botanical Card -->
+      <div class="relative rounded-3xl bg-cream-soft dark:bg-[#28171d] border border-cream-border dark:border-[#543741] shadow-botanical dark:shadow-botanical-dark p-6 sm:p-10 md:p-12 overflow-hidden">
+
+        <!-- Corner Floral Accents matching Hero -->
+        <svg class="w-24 h-24 sm:w-32 sm:h-32 absolute top-0 left-0 pointer-events-none opacity-80" aria-hidden="true">
+          <use href="#floral-corner" />
+        </svg>
+        <svg class="w-24 h-24 sm:w-32 sm:h-32 absolute top-0 right-0 pointer-events-none opacity-80 scale-x-[-1]" aria-hidden="true">
+          <use href="#floral-corner" />
+        </svg>
+
+        <!-- Form Header -->
+        <div class="relative z-10 text-center max-w-lg mx-auto mb-8 pt-4">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-olive-light dark:bg-olive-dark/60 text-olive dark:text-olive-sage text-xs font-bold uppercase tracking-widest mb-7 sm:mb-8">
+            Selasa, 8 Desember 2026
+          </span>
+          <h2 class="font-script text-4xl sm:text-5xl text-burgundy dark:text-cream leading-relaxed mb-3">Isi Buku Tamu</h2>
+          <p class="font-serif italic text-base sm:text-lg text-plum-muted dark:text-[#cbb5bc]">
+            Silakan isi nama lengkap Anda dan bubuhkan tanda tangan menggunakan stylus pen
+          </p>
+          <div class="flex items-center justify-center gap-3 mt-4">
+            <span class="h-px w-12 bg-cream-border dark:bg-[#543741]"></span>
+            <span class="w-2 h-2 rotate-45 bg-burgundy dark:bg-olive-sage"></span>
+            <span class="h-px w-12 bg-cream-border dark:bg-[#543741]"></span>
+          </div>
+        </div>
+
+        <!-- Guest Check-in Form (iPad/Tablet Ergonomic Layout) -->
+        <form id="guest-form" onsubmit="handleGuestSubmit(event)" class="relative z-10 space-y-5" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Nama Lengkap -->
+            <div>
+              <label for="guest-name" class="block text-sm sm:text-base font-bold text-plum dark:text-cream mb-1.5">
+                Nama Lengkap Tamu <span class="text-burgundy dark:text-rose-400">*</span>
+              </label>
+              <input
+                type="text"
+                id="guest-name"
+                name="name"
+                required
+                autocomplete="off"
+                placeholder="Ketik nama lengkap Anda..."
+                class="w-full px-4 py-3.5 rounded-xl bg-cream/60 dark:bg-[#1d1115] border border-cream-border dark:border-[#543741] text-base text-plum dark:text-cream placeholder-plum-muted/60 dark:placeholder-[#9e828b] focus:outline-none focus:ring-2 focus:ring-burgundy dark:focus:ring-olive-sage focus:border-transparent transition-all"
+              />
+              <p id="error-name" class="hidden text-xs text-burgundy dark:text-rose-400 font-semibold mt-1">Nama lengkap wajib diisi.</p>
+            </div>
+
+            <!-- Asal / Instansi / Alamat (Opsional) -->
+            <div>
+              <label for="guest-origin" class="block text-sm sm:text-base font-bold text-plum dark:text-cream mb-1.5">
+                Asal / Instansi / Keterangan <span class="text-xs font-normal text-plum-muted dark:text-[#cbb5bc]">(Opsional)</span>
+              </label>
+              <input
+                type="text"
+                id="guest-origin"
+                name="origin"
+                autocomplete="off"
+                placeholder="Contoh: Bandung / Rekan Kerja"
+                class="w-full px-4 py-3.5 rounded-xl bg-cream/60 dark:bg-[#1d1115] border border-cream-border dark:border-[#543741] text-base text-plum dark:text-cream placeholder-plum-muted/60 dark:placeholder-[#9e828b] focus:outline-none focus:ring-2 focus:ring-burgundy dark:focus:ring-olive-sage focus:border-transparent transition-all"
+              />
+            </div>
+          </div>
+
+          <!-- Interactive Stylus Signature Pad -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label for="signature-canvas" class="flex items-center gap-2 text-sm sm:text-base font-bold text-plum dark:text-cream">
+                <svg class="w-4 h-4 text-burgundy dark:text-olive-sage" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                </svg>
+                <span>Tanda Tangan Tamu <span class="text-burgundy dark:text-rose-400">*</span></span>
+              </label>
+
+              <button
+                type="button"
+                onclick="clearSignature()"
+                class="px-3.5 py-1.5 rounded-full bg-cream-warm/90 dark:bg-[#331e26] hover:bg-burgundy hover:text-cream-soft text-plum dark:text-cream border border-cream-border dark:border-[#543741] text-xs font-bold transition-all flex items-center gap-1.5"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Hapus / Ulangi Tanda Tangan</span>
+              </button>
+            </div>
+
+            <!-- Warm Cream Signature Paper Container -->
+            <div id="signature-wrapper" class="relative w-full h-56 sm:h-64 rounded-2xl bg-[#fffaf0] dark:bg-[#1f1216] border-2 border-dashed border-cream-border dark:border-[#78525f] shadow-inner overflow-hidden transition-all">
+              <canvas id="signature-canvas" class="w-full h-full block"></canvas>
+
+              <!-- Subtle Placeholder & Baseline Guide -->
+              <div id="signature-placeholder" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-plum-muted/45 dark:text-[#cbb5bc]/45 select-none px-4 text-center">
+                <svg class="w-8 h-8 mb-1.5 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" />
+                </svg>
+                <span class="font-serif italic text-base sm:text-lg">Goreskan tanda tangan Anda di area ini menggunakan stylus pen atau jari</span>
+              </div>
+
+              <!-- Thin Signature Baseline at Bottom -->
+              <div class="pointer-events-none absolute bottom-6 left-8 right-8 border-b border-cream-border/80 dark:border-[#543741] flex justify-between items-end">
+                <span class="text-[10px] uppercase tracking-widest text-plum-muted/50 dark:text-[#cbb5bc]/50 pb-1">Tanda Tangan</span>
+                <span class="text-[10px] italic text-plum-muted/50 dark:text-[#cbb5bc]/50 pb-1">Stylus Ready</span>
+              </div>
+            </div>
+            <p id="error-signature" class="hidden text-xs text-burgundy dark:text-rose-400 font-semibold mt-1.5">Mohon bubuhkan tanda tangan Anda pada kotak di atas sebelum menyimpan.</p>
+          </div>
+
+          <!-- Submit & Navigation Actions -->
+          <div class="pt-3 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-cream-border/70 dark:border-[#4b3039]">
+            <button
+              type="button"
+              onclick="switchView('list')"
+              class="w-full sm:w-auto px-6 py-3.5 rounded-full border border-olive text-olive dark:text-olive-sage dark:border-olive-sage hover:bg-olive hover:text-cream-soft dark:hover:bg-olive-sage dark:hover:text-burgundy-deep font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2"
+            >
+              <span>Lihat Daftar Tamu</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+
+            <button
+              type="submit"
+              class="w-full sm:w-auto px-8 py-4 rounded-full bg-burgundy hover:bg-burgundy-deep text-cream-soft font-bold text-base sm:text-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5"
+            >
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Simpan Kehadiran &amp; Tanda Tangan</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: HALAMAN DAFTAR TAMU INTERAKTIF (#view-list)
+         ========================================================= -->
+    <section id="view-list" class="view-section hidden max-w-6xl w-full mx-auto px-4 py-8 sm:py-12">
+
+      <!-- Print-Only Formal Header -->
+      <div class="hidden print-only text-center mb-6 pb-4 border-b-2 border-burgundy">
+        <h1 class="font-serif text-3xl font-bold text-burgundy-deep">Daftar Kehadiran &amp; Tanda Tangan Tamu Pernikahan</h1>
+        <p class="font-serif italic text-xl mt-1">Muhammad Raimee Baharrizqy W. &amp; Nayla Fadantya F.</p>
+        <p class="font-serif text-base mt-0.5">Selasa, 8 Desember 2026</p>
+        <p id="print-timestamp" class="text-xs mt-1 text-gray-600"></p>
+      </div>
+
+      <!-- Main Unified Botanical Container -->
+      <div class="print-container relative rounded-3xl bg-cream-soft dark:bg-[#28171d] border border-cream-border dark:border-[#543741] shadow-botanical dark:shadow-botanical-dark p-5 sm:p-8 md:p-10 overflow-hidden">
+
+        <!-- Corner Floral Accents matching Halaman Pengisian -->
+        <svg class="no-print w-24 h-24 sm:w-32 sm:h-32 absolute top-0 left-0 pointer-events-none opacity-75" aria-hidden="true">
+          <use href="#floral-corner" />
+        </svg>
+        <svg class="no-print w-24 h-24 sm:w-32 sm:h-32 absolute top-0 right-0 pointer-events-none opacity-75 scale-x-[-1]" aria-hidden="true">
+          <use href="#floral-corner" />
+        </svg>
+
+        <!-- Section Title & Top Action Buttons -->
+        <div class="relative z-30 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-7 pt-2">
+          <div>
+            <span class="no-print inline-block px-3 py-0.5 rounded-full bg-burgundy-soft dark:bg-burgundy/40 text-burgundy dark:text-cream text-xs font-bold uppercase tracking-widest mb-1.5">
+              Selasa, 8 Desember 2026
+            </span>
+            <h2 class="font-script text-4xl sm:text-5xl text-burgundy dark:text-cream leading-tight">Daftar Tamu Undangan</h2>
+            <p class="font-serif italic text-base sm:text-lg text-plum-muted dark:text-[#cbb5bc]">
+              Rekapitulasi kehadiran dan tanda tangan tamu pernikahan Raimee &amp; Nayla
+            </p>
+          </div>
+
+          <!-- Action Buttons: Tambah Tamu, Interactive Download Dropdown, Cetak PDF -->
+          <div class="no-print flex flex-wrap items-center gap-2.5">
+            <button
+              onclick="switchView('form')"
+              class="px-4 py-2.5 rounded-full bg-burgundy hover:bg-burgundy-deep text-cream-soft font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center gap-1.5"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Isi Buku Tamu</span>
+            </button>
+
+            <!-- Interactive Download Menu Wrapper -->
+            <div class="relative z-40" id="download-dropdown-wrapper">
+              <button
+                type="button"
+                onclick="toggleDownloadMenu()"
+                class="px-4 py-2.5 rounded-full bg-olive hover:bg-olive-dark text-cream-soft font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center gap-1.5"
+              >
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Unduh Daftar Tamu</span>
+                <svg class="w-3.5 h-3.5 ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              <!-- Dropdown Options -->
+              <div id="download-menu" class="hidden absolute left-0 sm:left-auto sm:right-0 mt-2 w-72 sm:w-80 rounded-2xl bg-[#fffaf0] dark:bg-[#28171d] border-2 border-cream-border dark:border-[#6b4653] shadow-2xl p-2 z-50">
+                <button
+                  type="button"
+                  onclick="exportToCSV(); closeDownloadMenu();"
+                  class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-cream-warm/80 dark:hover:bg-[#331e26] transition-colors flex items-start gap-3"
+                >
+                  <div class="w-8 h-8 rounded-lg bg-olive-light dark:bg-olive-dark/60 text-olive dark:text-olive-sage flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold text-plum dark:text-cream">Unduh Excel / CSV (.csv)</p>
+                    <p class="text-[11px] text-plum-muted dark:text-[#cbb5bc]">Data nama, asal &amp; waktu hadir</p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="exportToHTMLReport(); closeDownloadMenu();"
+                  class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-cream-warm/80 dark:hover:bg-[#331e26] transition-colors flex items-start gap-3 mt-1"
+                >
+                  <div class="w-8 h-8 rounded-lg bg-burgundy-soft dark:bg-burgundy/40 text-burgundy dark:text-cream flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold text-plum dark:text-cream">Unduh Buku Tamu + Tanda Tangan (.html)</p>
+                    <p class="text-[11px] text-plum-muted dark:text-[#cbb5bc]">Arsip lengkap dengan gambar tanda tangan</p>
+                  </div>
+                </button>
+
+                <div class="my-1.5 border-t border-cream-border/70 dark:border-[#4b3039]"></div>
+
+                <button
+                  type="button"
+                  onclick="exportBackupJSON(); closeDownloadMenu();"
+                  class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-cream-warm/80 dark:hover:bg-[#331e26] transition-colors flex items-start gap-3"
+                >
+                  <div class="w-8 h-8 rounded-lg bg-cream-warm dark:bg-[#331e26] text-plum dark:text-cream flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold text-plum dark:text-cream">Simpan File Cadangan (.json)</p>
+                    <p class="text-[11px] text-plum-muted dark:text-[#cbb5bc]">Backup data untuk dipulihkan kapan saja</p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="triggerRestoreJSON(); closeDownloadMenu();"
+                  class="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-cream-warm/80 dark:hover:bg-[#331e26] transition-colors flex items-start gap-3 mt-0.5"
+                >
+                  <div class="w-8 h-8 rounded-lg bg-cream-warm dark:bg-[#331e26] text-olive dark:text-olive-sage flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold text-plum dark:text-cream">Pulihkan dari Cadangan (.json)</p>
+                    <p class="text-[11px] text-plum-muted dark:text-[#cbb5bc]">Muat kembali daftar tamu dari file backup</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <input type="file" id="restore-json-input" accept=".json,application/json" class="hidden" onchange="handleRestoreJSONFile(event)" />
+
+            <button
+              onclick="printGuestList()"
+              class="px-4 py-2.5 rounded-full bg-cream dark:bg-[#331e26] hover:bg-cream-warm dark:hover:bg-[#422731] text-plum dark:text-cream border border-cream-border dark:border-[#543741] font-bold text-xs sm:text-sm transition-all flex items-center gap-1.5"
+            >
+              <svg class="w-4 h-4 text-burgundy dark:text-olive-sage" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              <span>Cetak / PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary Stat & Search/Sort Bar -->
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-4 mb-6 items-stretch">
+          <!-- Total Tamu Hadir Stat Card -->
+          <div class="lg:col-span-4 rounded-2xl bg-cream/80 dark:bg-[#1d1115]/90 border border-cream-border dark:border-[#4b3039] p-4 sm:p-5 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-burgundy/10 dark:bg-burgundy/30 text-burgundy dark:text-cream flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-plum-muted dark:text-[#cbb5bc]">Total Tamu Hadir</p>
+              <p class="font-serif text-3xl font-bold text-burgundy dark:text-cream">
+                <span id="stat-total-entries">0</span> <span class="text-sm font-sans font-normal text-plum-muted dark:text-[#cbb5bc]">Tamu</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Search & Sort Controls -->
+          <div class="no-print lg:col-span-8 rounded-2xl bg-cream/70 dark:bg-[#1d1115]/70 border border-cream-border dark:border-[#4b3039] p-4 flex flex-col justify-center">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <!-- Search Input -->
+              <div class="sm:col-span-8 relative">
+                <svg class="w-4 h-4 text-plum-muted dark:text-[#cbb5bc] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input
+                  type="text"
+                  id="filter-search"
+                  oninput="renderGuestList()"
+                  placeholder="Cari nama atau asal tamu..."
+                  class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cream-soft dark:bg-[#28171d] border border-cream-border dark:border-[#543741] text-sm text-plum dark:text-cream placeholder-plum-muted/60 focus:outline-none focus:ring-2 focus:ring-burgundy dark:focus:ring-olive-sage"
+                />
+              </div>
+
+              <!-- Sort Order -->
+              <div class="sm:col-span-4">
+                <select
+                  id="filter-sort"
+                  onchange="renderGuestList()"
+                  aria-label="Urutkan Daftar"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-cream-soft dark:bg-[#28171d] border border-cream-border dark:border-[#543741] text-sm text-plum dark:text-cream focus:outline-none focus:ring-2 focus:ring-burgundy dark:focus:ring-olive-sage"
+                >
+                  <option value="newest">Waktu Terbaru</option>
+                  <option value="oldest">Waktu Terlama</option>
+                  <option value="az">Nama A–Z</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mt-2.5 flex items-center justify-between text-xs text-plum-muted dark:text-[#cbb5bc]">
+              <span id="filter-result-count">Menampilkan 0 tamu</span>
+              <button onclick="resetFilters()" class="hover:text-burgundy dark:hover:text-cream underline underline-offset-2">
+                Reset Pencarian
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop / iPad Landscape Table View -->
+        <div id="guest-table-wrapper" class="hidden md:block relative z-10 overflow-x-auto rounded-2xl border border-cream-border dark:border-[#4b3039]">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-cream-warm/80 dark:bg-[#331e26] text-plum dark:text-cream text-xs uppercase tracking-wider border-b border-cream-border dark:border-[#543741]">
+                <th class="py-3.5 px-4 font-bold w-14">No.</th>
+                <th class="py-3.5 px-4 font-bold">Nama Lengkap</th>
+                <th class="py-3.5 px-4 font-bold">Asal / Keterangan</th>
+                <th class="py-3.5 px-4 font-bold">Waktu Hadir</th>
+                <th class="py-3.5 px-4 font-bold text-center w-44">Tanda Tangan</th>
+                <th class="no-print py-3.5 px-4 font-bold text-right w-24">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="guest-table-body" class="divide-y divide-cream-border/60 dark:divide-[#4b3039] text-sm">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile / Portrait Card List View -->
+        <div id="guest-cards-mobile" class="md:hidden relative z-10 space-y-3.5">
+          <!-- Populated via JS -->
+        </div>
+
+        <!-- Empty State (Shown when 0 guests recorded) -->
+        <div id="empty-state" class="relative z-10 text-center py-14 px-4">
+          <div class="w-16 h-16 rounded-full bg-cream-warm dark:bg-[#331e26] text-burgundy dark:text-cream mx-auto flex items-center justify-center mb-3.5">
+            <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+            </svg>
+          </div>
+          <h3 id="empty-state-title" class="font-serif text-2xl sm:text-3xl font-bold text-plum dark:text-cream">Belum ada tamu yang mengisi buku tamu</h3>
+          <p id="empty-state-desc" class="text-sm sm:text-base text-plum-muted dark:text-[#cbb5bc] max-w-md mx-auto mt-1.5 mb-6">
+            Silakan arahkan tamu untuk mengisi nama dan membubuhkan tanda tangan pada halaman pengisian.
+          </p>
+          <button onclick="switchView('form')" class="px-7 py-3 rounded-full bg-burgundy text-cream-soft text-sm sm:text-base font-bold hover:bg-burgundy-deep shadow-md transition-all inline-flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Mulai Isi Buku Tamu</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Modal Dialog (For Enlarging Signature or Confirming Delete) -->
+  <div id="custom-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-burgundy-deep/65 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl bg-cream-soft dark:bg-[#28171d] border border-cream-border dark:border-[#543741] shadow-2xl p-6 sm:p-7 relative animate-[fadeSlideUp_0.25s_ease-out]">
+      <div class="flex items-start justify-between gap-3 mb-3">
+        <h3 id="modal-title" class="font-serif text-2xl font-bold text-burgundy dark:text-cream">Detail</h3>
+        <button onclick="closeModal()" aria-label="Tutup Modal" class="p-1.5 rounded-full text-plum-muted hover:bg-cream-warm dark:hover:bg-[#331e26]">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="text-sm text-plum dark:text-[#e6d5da] leading-relaxed mb-6"></div>
+      <div id="modal-actions" class="flex items-center justify-end gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="no-print mt-auto py-6 px-4 border-t border-cream-border/60 dark:border-[#4b3039] text-center text-xs text-plum-muted dark:text-[#cbb5bc]">
+    <p class="font-serif italic text-base text-burgundy dark:text-cream mb-0.5">Terima Kasih Atas Kehadiran &amp; Doa Restu Anda</p>
+    <p>Buku Tamu Digital Pernikahan • Muhammad Raimee Baharrizqy W. &amp; Nayla Fadantya F. • Selasa, 8 Desember 2026</p>
+  </footer>
+
+  <!-- Application Logic -->
+  <script>
+    const STORAGE_KEY = 'buku_tamu_raimee_nayla_8des2026_v1';
+    const DB_NAME = 'BukuTamuRaimeeNaylaDB';
+    const STORE_NAME = 'guestsStore';
+    const THEME_KEY = 'buku_tamu_digital_theme';
+
+    let guests = [];
+    let currentView = 'hero';
+
+    // Signature Canvas State
+    let sigCanvas = null;
+    let sigCtx = null;
+    let isDrawing = false;
+    let hasSignature = false;
+    let strokeHistory = [];
+    let currentStroke = [];
+
+    // =========================================================
+    // THEME MANAGEMENT (LIGHT / DARK)
+    // =========================================================
+    function initTheme() {
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem(THEME_KEY);
+      } catch (_) {}
+
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      } catch (_) {}
+      if (hasSignature && strokeHistory.length > 0 && sigCtx) {
+        redrawAllStrokes(sigCtx, getDisplayInkColor());
+      }
+    }
+
+    // =========================================================
+    // MULTI-LAYER PERSISTENCE ENGINE (Survives iframe/file:// refresh)
+    // =========================================================
+    const WINDOW_NAME_PREFIX = 'BUKU_TAMU_RAIMEE_NAYLA_STATE:';
+    const CACHE_STORAGE_NAME = 'buku-tamu-raimee-nayla-cache-v1';
+    const CACHE_REQUEST_KEY = '/__buku_tamu_guests_backup__.json';
+
+    function readFromWindowName() {
+      try {
+        if (typeof window.name === 'string' && window.name.startsWith(WINDOW_NAME_PREFIX)) {
+          const payload = JSON.parse(window.name.slice(WINDOW_NAME_PREFIX.length));
+          if (payload && Array.isArray(payload.guests)) {
+            return payload.guests;
+          }
+        }
+      } catch (_) {}
+      return [];
+    }
+
+    function writeToWindowName(guestList) {
+      try {
+        window.name = WINDOW_NAME_PREFIX + JSON.stringify({
+          updatedAt: Date.now(),
+          guests: guestList
+        });
+      } catch (_) {}
+    }
+
+    async function writeToCacheStorage(guestList) {
+      try {
+        if (!('caches' in window)) return;
+        const cache = await caches.open(CACHE_STORAGE_NAME);
+        const response = new Response(JSON.stringify(guestList), {
+          headers: { 'Content-Type': 'application/json' }
+        });
+        await cache.put(CACHE_REQUEST_KEY, response);
+      } catch (_) {}
+    }
+
+    async function readFromCacheStorage() {
+      try {
+        if (!('caches' in window)) return [];
+        const cache = await caches.open(CACHE_STORAGE_NAME);
+        const match = await cache.match(CACHE_REQUEST_KEY);
+        if (!match) return [];
+        const data = await match.json();
+        return Array.isArray(data) ? data : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function openGuestsDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('IndexedDB tidak didukung'));
+          return;
+        }
+        const request = indexedDB.open(DB_NAME, 1);
+        request.onupgradeneeded = function (event) {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        request.onsuccess = function (event) {
+          resolve(event.target.result);
+        };
+        request.onerror = function (event) {
+          reject(event.target.error);
+        };
+      });
+    }
+
+    async function syncGuestsToIndexedDB(guestList) {
+      try {
+        const db = await openGuestsDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          store.clear();
+          guestList.forEach((item) => {
+            store.put(item);
+          });
+          tx.oncomplete = () => {
+            db.close();
+            resolve(true);
+          };
+          tx.onerror = () => {
+            db.close();
+            reject(tx.error);
+          };
+        });
+      } catch (_) {
+        return false;
+      }
+    }
+
+    async function readGuestsFromIndexedDB() {
+      try {
+        const db = await openGuestsDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.getAll();
+          req.onsuccess = () => {
+            db.close();
+            resolve(Array.isArray(req.result) ? req.result : []);
+          };
+          req.onerror = () => {
+            db.close();
+            reject(req.error);
+          };
+        });
+      } catch (_) {
+        return [];
+      }
+    }
+
+    async function loadGuests() {
+      let localList = [];
+      let sessionList = [];
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) localList = parsed;
+        }
+      } catch (_) {}
+
+      try {
+        const rawSession = sessionStorage.getItem(STORAGE_KEY);
+        if (rawSession) {
+          const parsedSession = JSON.parse(rawSession);
+          if (Array.isArray(parsedSession)) sessionList = parsedSession;
+        }
+      } catch (_) {}
+
+      const windowNameList = readFromWindowName();
+      const [idbList, cacheList] = await Promise.all([
+        readGuestsFromIndexedDB(),
+        readFromCacheStorage()
+      ]);
+
+      const mergedMap = new Map();
+      [idbList, cacheList, localList, sessionList, windowNameList].forEach((source) => {
+        source.forEach((g) => {
+          if (g && g.id) mergedMap.set(g.id, g);
+        });
+      });
+
+      guests = Array.from(mergedMap.values()).sort((a, b) => {
+        return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+      });
+
+      if (guests.length > 0) {
+        await saveGuests();
+      }
+    }
+
+    async function saveGuests() {
+      const serialized = JSON.stringify(guests);
+      // 1. Cross-reload tab memory (survives sandboxed iframe & file:// reload)
+      writeToWindowName(guests);
+
+      // 2. localStorage
+      try {
+        localStorage.setItem(STORAGE_KEY, serialized);
+      } catch (_) {}
+
+      // 3. sessionStorage
+      try {
+        sessionStorage.setItem(STORAGE_KEY, serialized);
+      } catch (_) {}
+
+      // 4. IndexedDB + 5. Cache API
+      await Promise.all([
+        syncGuestsToIndexedDB(guests),
+        writeToCacheStorage(guests)
+      ]);
+    }
+
+    // =========================================================
+    // NAVIGATION & VIEW SWITCHING
+    // =========================================================
+    function switchView(viewName) {
+      currentView = viewName;
+      const views = ['hero', 'form', 'list'];
+      views.forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        const navBtn = document.getElementById(`nav-${v}`);
+        if (el) {
+          if (v === viewName) {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        }
+        if (navBtn) {
+          if (v === viewName) {
+            navBtn.classList.add('bg-burgundy', 'text-cream-soft', 'shadow-sm');
+            navBtn.classList.remove('text-plum', 'dark:text-cream', 'hover:bg-cream-warm/70', 'dark:hover:bg-[#331e26]');
+          } else {
+            navBtn.classList.remove('bg-burgundy', 'text-cream-soft', 'shadow-sm');
+            navBtn.classList.add('text-plum', 'dark:text-cream', 'hover:bg-cream-warm/70', 'dark:hover:bg-[#331e26]');
+          }
+        }
+      });
+
+      if (viewName === 'form') {
+        requestAnimationFrame(() => {
+          resizeSignatureCanvas();
+          const nameInput = document.getElementById('guest-name');
+          if (nameInput && window.innerWidth >= 768) {
+            nameInput.focus();
+          }
+        });
+      } else if (viewName === 'list') {
+        renderGuestList();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================
+    // STYLUS SIGNATURE PAD (HIGH-FREQUENCY SMOOTH INTERPOLATION)
+    // =========================================================
+    function getDisplayInkColor() {
+      return document.documentElement.classList.contains('dark') ? '#f6eedc' : '#3f0f1c';
+    }
+
+    function initSignaturePad() {
+      sigCanvas = document.getElementById('signature-canvas');
+      if (!sigCanvas) return;
+      sigCtx = sigCanvas.getContext('2d');
+
+      const getCanvasPoint = (clientX, clientY, pressure) => {
+        const rect = sigCanvas.getBoundingClientRect();
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top,
+          pressure: pressure && pressure > 0 ? pressure : 0.5
+        };
+      };
+
+      const startStroke = (e) => {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+        e.preventDefault();
+        if (sigCanvas.setPointerCapture && e.pointerId !== undefined) {
+          try {
+            sigCanvas.setPointerCapture(e.pointerId);
+          } catch (_) {}
+        }
+
+        isDrawing = true;
+        hasSignature = true;
+
+        const placeholder = document.getElementById('signature-placeholder');
+        if (placeholder) placeholder.classList.add('hidden');
+        const errSig = document.getElementById('error-signature');
+        if (errSig) errSig.classList.add('hidden');
+
+        const pt = getCanvasPoint(e.clientX, e.clientY, e.pressure);
+        currentStroke = [pt];
+
+        const inkColor = getDisplayInkColor();
+        const radius = Math.max(1.3, 1.4 + pt.pressure * 1.4);
+        sigCtx.fillStyle = inkColor;
+        sigCtx.beginPath();
+        sigCtx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
+        sigCtx.fill();
+      };
+
+      const moveStroke = (e) => {
+        if (!isDrawing) return;
+        e.preventDefault();
+
+        const coalesced = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [e];
+        const eventsToProcess = coalesced && coalesced.length > 0 ? coalesced : [e];
+        const inkColor = getDisplayInkColor();
+
+        eventsToProcess.forEach((ev) => {
+          const nextPt = getCanvasPoint(ev.clientX, ev.clientY, ev.pressure);
+          const prevPt = currentStroke[currentStroke.length - 1];
+          if (!prevPt) {
+            currentStroke.push(nextPt);
+            return;
+          }
+
+          const dx = nextPt.x - prevPt.x;
+          const dy = nextPt.y - prevPt.y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < 0.4) return;
+
+          // Sub-pixel interpolation for ultra-fast stylus strokes
+          const steps = Math.max(1, Math.ceil(dist / 2));
+          for (let i = 1; i <= steps; i++) {
+            const t = i / steps;
+            const interpPt = {
+              x: prevPt.x + dx * t,
+              y: prevPt.y + dy * t,
+              pressure: prevPt.pressure + (nextPt.pressure - prevPt.pressure) * t
+            };
+            const lastDrawn = currentStroke[currentStroke.length - 1];
+            drawSmoothSegment(sigCtx, lastDrawn, interpPt, inkColor);
+            currentStroke.push(interpPt);
+          }
+        });
+      };
+
+      const endStroke = (e) => {
+        if (!isDrawing) return;
+        if (e && sigCanvas.releasePointerCapture && e.pointerId !== undefined) {
+          try {
+            sigCanvas.releasePointerCapture(e.pointerId);
+          } catch (_) {}
+        }
+        isDrawing = false;
+        if (currentStroke.length > 0) {
+          strokeHistory.push([...currentStroke]);
+          currentStroke = [];
+        }
+      };
+
+      sigCanvas.addEventListener('pointerdown', startStroke, { passive: false });
+      sigCanvas.addEventListener('pointermove', moveStroke, { passive: false });
+      sigCanvas.addEventListener('pointerup', endStroke);
+      sigCanvas.addEventListener('pointercancel', endStroke);
+
+      window.addEventListener('resize', () => {
+        if (currentView === 'form') {
+          resizeSignatureCanvas();
+        }
+      });
+
+      resizeSignatureCanvas();
+    }
+
+    function drawSmoothSegment(ctx, p1, p2, color) {
+      const midX = (p1.x + p2.x) / 2;
+      const midY = (p1.y + p2.y) / 2;
+      const avgPressure = (p1.pressure + p2.pressure) / 2;
+      const lineWidth = Math.max(2.1, Math.min(4.6, 2.0 + avgPressure * 2.4));
+
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lineWidth;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.quadraticCurveTo(p1.x, p1.y, midX, midY);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.stroke();
+    }
+
+    function redrawAllStrokes(ctx, color) {
+      if (!sigCanvas) return;
+      const rect = sigCanvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+
+      strokeHistory.forEach((stroke) => {
+        if (!stroke || stroke.length === 0) return;
+        if (stroke.length === 1) {
+          const pt = stroke[0];
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, Math.max(1.3, 1.4 + pt.pressure * 1.4), 0, Math.PI * 2);
+          ctx.fill();
+          return;
+        }
+        for (let i = 1; i < stroke.length; i++) {
+          drawSmoothSegment(ctx, stroke[i - 1], stroke[i], color);
+        }
+      });
+    }
+
+    function resizeSignatureCanvas() {
+      if (!sigCanvas || !sigCtx) return;
+      const rect = sigCanvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      sigCanvas.width = Math.round(rect.width * dpr);
+      sigCanvas.height = Math.round(rect.height * dpr);
+
+      sigCtx.setTransform(1, 0, 0, 1, 0, 0);
+      sigCtx.scale(dpr, dpr);
+
+      if (hasSignature && strokeHistory.length > 0) {
+        redrawAllStrokes(sigCtx, getDisplayInkColor());
+      }
+    }
+
+    function clearSignature() {
+      if (!sigCanvas || !sigCtx) return;
+      const rect = sigCanvas.getBoundingClientRect();
+      sigCtx.clearRect(0, 0, rect.width, rect.height);
+      strokeHistory = [];
+      currentStroke = [];
+      hasSignature = false;
+
+      const placeholder = document.getElementById('signature-placeholder');
+      if (placeholder) placeholder.classList.remove('hidden');
+      const errSig = document.getElementById('error-signature');
+      if (errSig) errSig.classList.add('hidden');
+    }
+
+    function exportSignatureDataURL() {
+      if (!sigCanvas || !hasSignature) return '';
+      const exportW = 640;
+      const exportH = 260;
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = exportW;
+      tempCanvas.height = exportH;
+      const tCtx = tempCanvas.getContext('2d');
+
+      const rect = sigCanvas.getBoundingClientRect();
+      const scaleX = exportW / Math.max(1, rect.width);
+      const scaleY = exportH / Math.max(1, rect.height);
+
+      // Export with deep burgundy ink on transparent background for crisp light/print viewing
+      const exportInk = '#3f0f1c';
+      strokeHistory.forEach((stroke) => {
+        if (!stroke || stroke.length === 0) return;
+        const scaledStroke = stroke.map((pt) => ({
+          x: pt.x * scaleX,
+          y: pt.y * scaleY,
+          pressure: pt.pressure
+        }));
+        if (scaledStroke.length === 1) {
+          const p = scaledStroke[0];
+          tCtx.fillStyle = exportInk;
+          tCtx.beginPath();
+          tCtx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+          tCtx.fill();
+          return;
+        }
+        for (let i = 1; i < scaledStroke.length; i++) {
+          drawSmoothSegment(tCtx, scaledStroke[i - 1], scaledStroke[i], exportInk);
+        }
+      });
+
+      return tempCanvas.toDataURL('image/png');
+    }
+
+    // =========================================================
+    // FORM SUBMISSION & GUEST MANAGEMENT
+    // =========================================================
+    async function handleGuestSubmit(event) {
+      event.preventDefault();
+
+      const nameInput = document.getElementById('guest-name');
+      const originInput = document.getElementById('guest-origin');
+      const errorName = document.getElementById('error-name');
+      const errorSig = document.getElementById('error-signature');
+
+      const nameVal = nameInput.value.trim();
+      const originVal = originInput.value.trim();
+
+      let valid = true;
+      if (!nameVal) {
+        errorName.classList.remove('hidden');
+        nameInput.focus();
+        valid = false;
+      } else {
+        errorName.classList.add('hidden');
+      }
+
+      if (!hasSignature || strokeHistory.length === 0) {
+        errorSig.classList.remove('hidden');
+        valid = false;
+      } else {
+        errorSig.classList.add('hidden');
+      }
+
+      if (!valid) return;
+
+      const signatureData = exportSignatureDataURL();
+      const now = new Date();
+
+      const newGuest = {
+        id: 'guest_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        name: nameVal,
+        origin: originVal || '-',
+        signature: signatureData,
+        createdAt: now.toISOString(),
+        formattedTime: formatIndonesianDateTime(now)
+      };
+
+      guests.unshift(newGuest);
+      await saveGuests();
+      updateCounters();
+
+      // Reset form cleanly for the next guest at the reception desk
+      nameInput.value = '';
+      originInput.value = '';
+      clearSignature();
+
+      showToast(`Terima kasih, ${nameVal}! Kehadiran & tanda tangan Anda telah tercatat.`);
+      renderGuestList();
+    }
+
+    function formatIndonesianDateTime(dateObj) {
+      try {
+        return new Intl.DateTimeFormat('id-ID', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        }).format(dateObj) + ' WIB';
+      } catch (_) {
+        return dateObj.toLocaleString('id-ID');
+      }
+    }
+
+    function updateCounters() {
+      const total = guests.length;
+      const navBadge = document.getElementById('nav-guest-badge');
+      const heroCounter = document.getElementById('hero-total-guests');
+      const statCounter = document.getElementById('stat-total-entries');
+
+      if (navBadge) navBadge.textContent = total;
+      if (heroCounter) heroCounter.textContent = total;
+      if (statCounter) statCounter.textContent = total;
+    }
+
+    // =========================================================
+    // GUEST LIST RENDERING, SEARCH & SORT
+    // =========================================================
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getFilteredGuests() {
+      const searchEl = document.getElementById('filter-search');
+      const sortEl = document.getElementById('filter-sort');
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      const sortBy = sortEl ? sortEl.value : 'newest';
+
+      let list = [...guests];
+
+      if (query) {
+        list = list.filter((g) => {
+          const n = (g.name || '').toLowerCase();
+          const o = (g.origin || '').toLowerCase();
+          return n.includes(query) || o.includes(query);
+        });
+      }
+
+      if (sortBy === 'oldest') {
+        list.sort((a, b) => new Date(a.createdAt || 0) - new Date(b.createdAt || 0));
+      } else if (sortBy === 'az') {
+        list.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'id'));
+      } else {
+        list.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+      }
+
+      return list;
+    }
+
+    function renderGuestList() {
+      const filtered = getFilteredGuests();
+      const tableWrapper = document.getElementById('guest-table-wrapper');
+      const tableBody = document.getElementById('guest-table-body');
+      const mobileCards = document.getElementById('guest-cards-mobile');
+      const emptyState = document.getElementById('empty-state');
+      const resultCount = document.getElementById('filter-result-count');
+
+      updateCounters();
+
+      if (resultCount) {
+        resultCount.textContent = `Menampilkan ${filtered.length} dari ${guests.length} tamu`;
+      }
+
+      if (filtered.length === 0) {
+        if (tableWrapper) tableWrapper.classList.add('hidden');
+        if (mobileCards) mobileCards.innerHTML = '';
+        if (emptyState) {
+          emptyState.classList.remove('hidden');
+          const titleEl = document.getElementById('empty-state-title');
+          const descEl = document.getElementById('empty-state-desc');
+          if (guests.length > 0) {
+            if (titleEl) titleEl.textContent = 'Tamu tidak ditemukan';
+            if (descEl) descEl.textContent = 'Tidak ada nama atau asal tamu yang sesuai dengan kata kunci pencarian Anda.';
+          } else {
+            if (titleEl) titleEl.textContent = 'Belum ada tamu yang mengisi buku tamu';
+            if (descEl) descEl.textContent = 'Silakan arahkan tamu untuk mengisi nama dan membubuhkan tanda tangan pada halaman pengisian.';
+          }
+        }
+        return;
+      }
+
+      if (emptyState) emptyState.classList.add('hidden');
+      if (tableWrapper) {
+        tableWrapper.classList.remove('hidden');
+        tableWrapper.classList.add('md:block');
+      }
+
+      // Render Desktop/Tablet Landscape Rows
+      if (tableBody) {
+        tableBody.innerHTML = filtered
+          .map((guest, idx) => {
+            const safeName = escapeHTML(guest.name);
+            const safeOrigin = escapeHTML(guest.origin || '-');
+            const safeTime = escapeHTML(guest.formattedTime || '');
+            const sigImg = guest.signature
+              ? `<button type="button" onclick="viewSignatureModal('${guest.id}')" title="Perbesar Tanda Tangan" class="inline-block bg-[#fffaf0] border border-cream-border rounded-lg px-2 py-1 hover:scale-105 transition-transform">
+                   <img src="${guest.signature}" alt="Tanda tangan ${safeName}" class="h-10 w-28 object-contain mx-auto" />
+                 </button>`
+              : `<span class="text-xs italic text-plum-muted">-</span>`;
+
+            return `
+              <tr class="hover:bg-cream/50 dark:hover:bg-[#331e26]/50 transition-colors">
+                <td class="py-3.5 px-4 font-semibold text-plum-muted dark:text-[#cbb5bc]">${idx + 1}</td>
+                <td class="py-3.5 px-4 font-bold text-plum dark:text-cream text-base">${safeName}</td>
+                <td class="py-3.5 px-4 text-plum-muted dark:text-[#cbb5bc]">${safeOrigin}</td>
+                <td class="py-3.5 px-4 text-xs text-plum-muted dark:text-[#cbb5bc]">${safeTime}</td>
+                <td class="py-3.5 px-4 text-center">${sigImg}</td>
+                <td class="no-print py-3.5 px-4 text-right">
+                  <button type="button" onclick="confirmDeleteGuest('${guest.id}')" title="Hapus Data Tamu" class="p-2 rounded-full text-plum-muted hover:text-burgundy hover:bg-burgundy-soft/60 dark:hover:bg-burgundy/40 transition-colors">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+
+      // Render Mobile Portrait Cards
+      if (mobileCards) {
+        mobileCards.innerHTML = filtered
+          .map((guest, idx) => {
+            const safeName = escapeHTML(guest.name);
+            const safeOrigin = escapeHTML(guest.origin || '-');
+            const safeTime = escapeHTML(guest.formattedTime || '');
+            return `
+              <div class="rounded-2xl bg-cream/70 dark:bg-[#1d1115]/90 border border-cream-border dark:border-[#4b3039] p-4 shadow-sm">
+                <div class="flex items-start justify-between gap-2 mb-2.5">
+                  <div>
+                    <span class="inline-block text-[11px] font-bold text-olive dark:text-olive-sage uppercase tracking-wider mb-0.5">Tamu #${idx + 1}</span>
+                    <h4 class="font-bold text-base text-plum dark:text-cream">${safeName}</h4>
+                    <p class="text-xs text-plum-muted dark:text-[#cbb5bc]">${safeOrigin} • ${safeTime}</p>
+                  </div>
+                  <button type="button" onclick="confirmDeleteGuest('${guest.id}')" aria-label="Hapus Tamu" class="no-print p-2 rounded-full text-plum-muted hover:text-burgundy hover:bg-burgundy-soft/60 dark:hover:bg-burgundy/40">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </div>
+                ${
+                  guest.signature
+                    ? `<button type="button" onclick="viewSignatureModal('${guest.id}')" class="w-full bg-[#fffaf0] border border-cream-border rounded-xl p-2 flex items-center justify-center">
+                         <img src="${guest.signature}" alt="Tanda tangan ${safeName}" class="h-14 object-contain" />
+                       </button>`
+                    : ''
+                }
+              </div>
+            `;
+          })
+          .join('');
+      }
+    }
+
+    function resetFilters() {
+      const searchEl = document.getElementById('filter-search');
+      const sortEl = document.getElementById('filter-sort');
+      if (searchEl) searchEl.value = '';
+      if (sortEl) sortEl.value = 'newest';
+      renderGuestList();
+    }
+
+    // =========================================================
+    // INTERACTIVE DOWNLOADS, PRINT & MODALS (NON-DESTRUCTIVE)
+    // =========================================================
+    function toggleDownloadMenu() {
+      const menu = document.getElementById('download-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function closeDownloadMenu() {
+      const menu = document.getElementById('download-menu');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('download-dropdown-wrapper');
+      if (wrapper && !wrapper.contains(e.target)) {
+        closeDownloadMenu();
+      }
+    });
+
+    function triggerSafeFileDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      link.rel = 'noopener';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      // Keep Blob URL alive 60s for iPad Safari download confirmation prompt
+      setTimeout(() => {
+        URL.revokeObjectURL(url);
+      }, 60000);
+    }
+
+    async function exportToCSV() {
+      if (guests.length === 0) {
+        showToast('Belum ada data tamu untuk diunduh.');
+        return;
+      }
+
+      // Ensure data remains persisted before exporting
+      await saveGuests();
+      const snapshot = [...guests].reverse();
+
+      const headers = ['No', 'Nama Lengkap', 'Asal / Keterangan', 'Waktu Hadir'];
+      const rows = snapshot.map((g, i) => [
+        i + 1,
+        `"${String(g.name || '').replace(/"/g, '""')}"`,
+        `"${String(g.origin || '-').replace(/"/g, '""')}"`,
+        `"${String(g.formattedTime || '').replace(/"/g, '""')}"`
+      ]);
+
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      triggerSafeFileDownload(blob, 'Daftar-Tamu-Raimee-Nayla-8Des2026.csv');
+      showToast(`Berhasil mengunduh CSV (${snapshot.length} tamu). Data di aplikasi tetap tersimpan.`);
+    }
+
+    async function exportToHTMLReport() {
+      if (guests.length === 0) {
+        showToast('Belum ada data tamu untuk diunduh.');
+        return;
+      }
+
+      await saveGuests();
+      const snapshot = [...guests].reverse();
+
+      const rowsHTML = snapshot
+        .map(
+          (g, idx) => `
+          <tr>
+            <td style="text-align:center;">${idx + 1}</td>
+            <td><strong>${escapeHTML(g.name)}</strong></td>
+            <td>${escapeHTML(g.origin || '-')}</td>
+            <td>${escapeHTML(g.formattedTime || '')}</td>
+            <td style="text-align:center; background:#fffaf0;">
+              ${g.signature ? `<img src="${g.signature}" alt="TTD ${escapeHTML(g.name)}" style="height:56px; max-width:160px; object-fit:contain;" />` : '-'}
+            </td>
+          </tr>`
+        )
+        .join('');
+
+      const htmlDoc = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Arsip Buku Tamu Digital — Raimee & Nayla (8 Desember 2026)</title>
+  <style>
+    body { font-family: Georgia, serif; background: #f6eedc; color: #3a1f26; padding: 32px; }
+    .container { max-width: 960px; margin: 0 auto; background: #fffaf0; border: 2px solid #d9c9a6; border-radius: 16px; padding: 32px; }
+    h1 { color: #6b1f3a; text-align: center; margin-bottom: 4px; }
+    .subtitle { text-align: center; font-style: italic; color: #5d6730; margin-bottom: 24px; }
+    table { width: 100%; border-collapse: collapse; font-family: sans-serif; font-size: 13px; }
+    th, td { border: 1px solid #d9c9a6; padding: 10px 12px; }
+    th { background: #6b1f3a; color: #fffaf0; text-align: left; }
+    tr:nth-child(even) { background: #f9f3e6; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Daftar Kehadiran &amp; Tanda Tangan Tamu</h1>
+    <p class="subtitle">Muhammad Raimee Baharrizqy W. &amp; Nayla Fadantya F. • Selasa, 8 Desember 2026 • Total: ${snapshot.length} Tamu</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:45px; text-align:center;">No</th>
+          <th>Nama Lengkap</th>
+          <th>Asal / Keterangan</th>
+          <th>Waktu Hadir</th>
+          <th style="width:180px; text-align:center;">Tanda Tangan</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHTML}</tbody>
+    </table>
+  </div>
+</body>
+</html>`;
+
+      const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8;' });
+      triggerSafeFileDownload(blob, 'Buku-Tamu-Lengkap-Raimee-Nayla-8Des2026.html');
+      showToast(`Berhasil mengunduh arsip lengkap beserta tanda tangan (${snapshot.length} tamu).`);
+    }
+
+    async function exportBackupJSON() {
+      if (guests.length === 0) {
+        showToast('Belum ada data tamu untuk dicadangkan.');
+        return;
+      }
+      await saveGuests();
+      const payload = {
+        app: 'Buku Tamu Digital Raimee & Nayla',
+        weddingDate: 'Selasa, 8 Desember 2026',
+        exportedAt: new Date().toISOString(),
+        totalGuests: guests.length,
+        guests: guests
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
+      triggerSafeFileDownload(blob, 'Backup-Buku-Tamu-Raimee-Nayla-8Des2026.json');
+      showToast(`File cadangan berhasil diunduh (${guests.length} tamu).`);
+    }
+
+    function triggerRestoreJSON() {
+      const input = document.getElementById('restore-json-input');
+      if (input) {
+        input.value = '';
+        input.click();
+      }
+    }
+
+    function handleRestoreJSONFile(event) {
+      const file = event.target && event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedList = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.guests) ? parsed.guests : null);
+          if (!importedList) {
+            showToast('Format file cadangan tidak valid.');
+            return;
+          }
+
+          const mergedMap = new Map();
+          guests.forEach((g) => {
+            if (g && g.id) mergedMap.set(g.id, g);
+          });
+          importedList.forEach((g) => {
+            if (g && g.name) {
+              const id = g.id || ('guest_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7));
+              mergedMap.set(id, { ...g, id });
+            }
+          });
+
+          guests = Array.from(mergedMap.values()).sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+          await saveGuests();
+          updateCounters();
+          renderGuestList();
+          showToast(`Berhasil memulihkan ${importedList.length} data tamu!`);
+        } catch (_) {
+          showToast('Gagal membaca file cadangan JSON.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function printGuestList() {
+      const ts = document.getElementById('print-timestamp');
+      if (ts) {
+        ts.textContent = 'Dicetak pada: ' + formatIndonesianDateTime(new Date());
+      }
+      window.print();
+    }
+
+    function viewSignatureModal(guestId) {
+      const guest = guests.find((g) => g.id === guestId);
+      if (!guest) return;
+
+      const modal = document.getElementById('custom-modal');
+      const title = document.getElementById('modal-title');
+      const body = document.getElementById('modal-body');
+      const actions = document.getElementById('modal-actions');
+
+      title.textContent = guest.name;
+      body.innerHTML = `
+        <p class="text-xs text-plum-muted dark:text-[#cbb5bc] mb-3">${escapeHTML(guest.origin || '-')} • ${escapeHTML(guest.formattedTime || '')}</p>
+        <div class="rounded-2xl bg-[#fffaf0] border border-cream-border p-4 flex items-center justify-center">
+          <img src="${guest.signature}" alt="Tanda tangan ${escapeHTML(guest.name)}" class="max-h-52 object-contain" />
+        </div>
+      `;
+      actions.innerHTML = `
+        <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-full bg-burgundy text-cream-soft text-xs font-bold hover:bg-burgundy-deep">Tutup</button>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function confirmDeleteGuest(guestId) {
+      const guest = guests.find((g) => g.id === guestId);
+      if (!guest) return;
+
+      const modal = document.getElementById('custom-modal');
+      const title = document.getElementById('modal-title');
+      const body = document.getElementById('modal-body');
+      const actions = document.getElementById('modal-actions');
+
+      title.textContent = 'Hapus Data Tamu?';
+      body.innerHTML = `<p>Apakah Anda yakin ingin menghapus kehadiran atas nama <strong>${escapeHTML(guest.name)}</strong>?</p>`;
+      actions.innerHTML = `
+        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full border border-cream-border text-xs font-bold hover:bg-cream-warm/60">Batal</button>
+        <button type="button" onclick="executeDeleteGuest('${guest.id}')" class="px-5 py-2 rounded-full bg-burgundy text-cream-soft text-xs font-bold hover:bg-burgundy-deep">Ya, Hapus</button>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    async function executeDeleteGuest(guestId) {
+      guests = guests.filter((g) => g.id !== guestId);
+      await saveGuests();
+      closeModal();
+      renderGuestList();
+      showToast('Data tamu telah dihapus.');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('custom-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto rounded-2xl bg-burgundy-deep text-cream-soft border border-cream-border/40 shadow-xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center gap-2.5 animate-[fadeSlideUp_0.25s_ease-out]';
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-olive-sage shrink-0"></span>
+        <span>${escapeHTML(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 320);
+      }, 3600);
+    }
+
+    // Expose all interactive functions globally for inline HTML attributes
+    window.initTheme = initTheme;
+    window.toggleTheme = toggleTheme;
+    window.switchView = switchView;
+    window.clearSignature = clearSignature;
+    window.handleGuestSubmit = handleGuestSubmit;
+    window.toggleDownloadMenu = toggleDownloadMenu;
+    window.closeDownloadMenu = closeDownloadMenu;
+    window.exportToCSV = exportToCSV;
+    window.exportToHTMLReport = exportToHTMLReport;
+    window.exportBackupJSON = exportBackupJSON;
+    window.triggerRestoreJSON = triggerRestoreJSON;
+    window.handleRestoreJSONFile = handleRestoreJSONFile;
+    window.printGuestList = printGuestList;
+    window.renderGuestList = renderGuestList;
+    window.resetFilters = resetFilters;
+    window.viewSignatureModal = viewSignatureModal;
+    window.confirmDeleteGuest = confirmDeleteGuest;
+    window.executeDeleteGuest = executeDeleteGuest;
+    window.closeModal = closeModal;
+
+    // =========================================================
+    // BOOTSTRAP APPLICATION ON LOAD
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      initTheme();
+      initSignaturePad();
+      await loadGuests();
+      updateCounters();
+      switchView('hero');
+    });
+  </script>
+</body>
+</html>
